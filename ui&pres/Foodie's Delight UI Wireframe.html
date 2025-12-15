@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie's Delight - UI Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .wireframe-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border: 2px solid #333;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 2px solid #333;
+            background: #fff;
+        }
+
+        .logo-box {
+            width: 200px;
+            height: 40px;
+            border: 2px dashed #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .nav-items {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-box {
+            width: 100px;
+            height: 30px;
+            border: 2px dashed #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .user-box {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .user-greeting {
+            width: 120px;
+            height: 30px;
+            border: 2px dashed #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .text-button {
+            height: 30px;
+            border: 2px dashed #666;
+            padding: 0 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .button-box {
+            width: 100px;
+            height: 35px;
+            border: 2px solid #333;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .cart-box {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border: 2px dashed #666;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #666;
+            cursor: pointer;
+            z-index: 999;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: #333;
+            color: white;
+            border-radius: 50%;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 40px;
+            border-bottom: 2px solid #333;
+            text-align: center;
+            background: #fafafa;
+        }
+
+        .hero-title {
+            width: 600px;
+            height: 50px;
+            border: 2px dashed #666;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .hero-subtitle {
+            width: 500px;
+            height: 30px;
+            border: 2px dashed #666;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #666;
+        }
+
+        /* Menu Grid */
+        .menu-section {
+            padding: 40px;
+            border-bottom: 2px solid #333;
+        }
+
+        .section-title {
+            width: 300px;
+            height: 40px;
+            border: 2px dashed #666;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            border: 2px solid #333;
+            background: white;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: repeating-linear-gradient(
+                45deg,
+                #f0f0f0,
+                #f0f0f0 10px,
+                #e0e0e0 10px,
+                #e0e0e0 20px
+            );
+            border-bottom: 2px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title-box {
+            width: 100%;
+            height: 35px;
+            border: 2px dashed #666;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .card-price-box {
+            width: 120px;
+            height: 40px;
+            border: 2px dashed #666;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .card-button {
+            width: 100%;
+            height: 45px;
+            border: 2px dashed #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 30px 40px;
+            border-top: 2px solid #333;
+            background: #fafafa;
+            text-align: center;
+        }
+
+        .footer-box {
+            width: 400px;
+            height: 30px;
+            border: 2px dashed #666;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #666;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-content {
+            background: white;
+            border: 3px solid #333;
+            width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 2px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title {
+            width: 200px;
+            height: 35px;
+            border: 2px dashed #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .close-btn {
+            width: 35px;
+            height: 35px;
+            border: 2px solid #333;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-items {
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            border: 2px solid #333;
+            margin-bottom: 15px;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: repeating-linear-gradient(
+                45deg,
+                #f0f0f0,
+                #f0f0f0 10px,
+                #e0e0e0 10px,
+                #e0e0e0 20px
+            );
+            border: 2px dashed #666;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #666;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            width: 100%;
+            height: 25px;
+            border: 2px dashed #666;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .cart-item-price {
+            width: 80px;
+            height: 25px;
+            border: 2px dashed #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 2px solid #333;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .total-label {
+            width: 100px;
+            height: 30px;
+            border: 2px dashed #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .total-amount {
+            width: 120px;
+            height: 35px;
+            border: 2px dashed #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            height: 50px;
+            border: 2px solid #333;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-items {
+                display: none;
+            }
+
+            .cart-content {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wireframe-container">
+        <!-- Navigation -->
+        <div class="navbar">
+            <div class="logo-box">LOGO</div>
+            <div class="nav-items">
+                <div class="nav-box">Link 1</div>
+                <div class="nav-box">Link 2</div>
+                <div class="nav-box">Link 3</div>
+            </div>
+            <div class="user-box">
+                <div class="nav-box">Login</div>
+                <div class="user-greeting">Register</div>
+                <div class="text-button">Text Button</div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-title">MAIN HEADING TEXT</div>
+            <div class="hero-subtitle">Subheading or tagline text</div>
+        </div>
+
+        <!-- Food Menu Section -->
+        <div class="menu-section">
+            <div class="section-title">OUR FOODS MENU:</div>
+            
+            <div class="menu-grid">
+                <!-- Food Card 1 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 1</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Food Card 2 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 2</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Food Card 3 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 3</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Food Card 4 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 4</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Food Card 5 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 5</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Food Card 6 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 6</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Food Card 7 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 7</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Food Card 8 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 8</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Food Card 9 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 9</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drinks Menu Section -->
+        <div class="menu-section">
+            <div class="section-title">OUR DRINKS MENU:</div>
+            
+            <div class="menu-grid">
+                <!-- Drink Card 1 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 1</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Drink Card 2 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 2</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Drink Card 3 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 3</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Drink Card 4 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 4</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Drink Card 5 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 5</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Drink Card 6 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 6</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Drink Card 7 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 7</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Drink Card 8 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 8</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+
+                <!-- Drink Card 9 -->
+                <div class="card">
+                    <div class="card-image">IMAGE 9</div>
+                    <div class="card-content">
+                        <div class="card-title-box">Product Name</div>
+                        <div class="card-price-box">Price</div>
+                        <div class="card-button" onclick="addToCart()">ADD TO CART</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-box">Footer Text / Copyright</div>
+        </div>
+    </div>
+
+    <!-- Floating Cart Button -->
+    <div class="cart-box" onclick="toggleCart()">
+        CART
+        <div class="cart-badge" id="cartBadge">0</div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal" onclick="closeCartIfClickOutside(event)">
+        <div class="cart-content" onclick="event.stopPropagation()">
+            <div class="cart-header">
+                <div class="cart-title">SHOPPING CART</div>
+                <div class="close-btn" onclick="toggleCart()">✕</div>
+            </div>
+            
+            <div class="cart-items">
+                <!-- Cart Item 1 -->
+                <div class="cart-item">
+                    <div class="cart-item-image">IMG</div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">Item Name</div>
+                        <div class="cart-item-price">Price</div>
+                    </div>
+                </div>
+
+                <!-- Cart Item 2 -->
+                <div class="cart-item">
+                    <div class="cart-item-image">IMG</div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">Item Name</div>
+                        <div class="cart-item-price">Price</div>
+                    </div>
+                </div>
+
+                <!-- Cart Item 3 -->
+                <div class="cart-item">
+                    <div class="cart-item-image">IMG</div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">Item Name</div>
+                        <div class="cart-item-price">Price</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <div class="total-label">TOTAL:</div>
+                    <div class="total-amount">₱0.00</div>
+                </div>
+                <div class="checkout-btn">CHECKOUT BUTTON</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cartCount = 0;
+
+        function addToCart() {
+            cartCount++;
+            document.getElementById('cartBadge').textContent = cartCount;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('active');
+        }
+
+        function closeCartIfClickOutside(event) {
+            if (event.target.id === 'cartModal') {
+                toggleCart();
+            }
+        }
+    </script>
+</body>
+</html>

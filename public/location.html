@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie's Delight - Our Location</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .hero p {
+            font-size: 1.2em;
+            color: #555;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 40px;
+        }
+        
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .info-card h2 {
+            color: #e74c3c;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .address-detail {
+            margin-bottom: 25px;
+        }
+        
+        .address-detail h3 {
+            color: #2c3e50;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .address-detail p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 15px 0;
+            color: #555;
+            font-size: 1.05em;
+        }
+        
+        .contact-icon {
+            color: #e74c3c;
+            font-size: 1.2em;
+        }
+        
+        .map-section {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .map-section h2 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        .map-container {
+            width: 100%;
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .btn-wrapper {
+            text-align: center;
+        }
+        
+        .directions-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #e74c3c;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .directions-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        /* Auth Styles */
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            margin-left: auto;
+        }
+        
+        .auth-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .auth-btn:hover {
+            background: #ff3333;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: auto;
+        }
+        
+        .user-info {
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .logout-btn {
+            background: #666;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .logout-btn:hover {
+            background: #444;
+        }
+
+        .modal {
+            display: none !important;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.show {
+            display: flex !important;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .modal-close {
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .modal h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-error {
+            color: #c33;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .submit-btn:hover {
+            background: #ff3333;
+        }
+        
+        .toggle-form {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .toggle-form a {
+            color: var(--primary-color);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Bell Icon Styles */
+        #notificationBell:hover i {
+            color: var(--primary-color);
+            transform: scale(1.1);
+            transition: all 0.3s;
+        }
+
+        #notificationBadge {
+            animation: pulse 2s infinite;
+            min-width: 20px;
+            min-height: 20px;
+            padding: 0 4px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .notification-item {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .notification-item:hover {
+            background: #f9f9f9;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-item.unread {
+            background: #fff3cd;
+        }
+
+        .notification-icon {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .notification-icon.login {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .notification-icon.order {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .notification-text {
+            font-size: 0.9rem;
+            color: #333;
+            margin: 0;
+        }
+
+        .notification-time {
+            font-size: 0.75rem;
+            color: #999;
+            margin: 3px 0 0 0;
+        }
+        
+        @media (max-width: 968px) {
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .map-container {
+                height: 400px;
+            }
+            
+            .container {
+                padding: 30px 20px;
+            }
+
+            /* Toast Notifications */
+            .toast {
+              background: white;
+              padding: 16px 20px;
+              border-radius: 8px;
+              box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+              margin-bottom: 10px;
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              min-width: 250px;
+              opacity: 0;
+              transform: translateX(100%);
+              transition: all 0.3s ease;
+            }
+            .toast-success { border-left: 4px solid #4caf50; }
+            .toast-success i { color: #4caf50; }
+            .toast-error { border-left: 4px solid #f44336; }
+            .toast-error i { color: #f44336; }
+            .toast-info { border-left: 4px solid #2196f3; }
+            .toast-info i { color: #2196f3; }
+            .toast i { font-size: 1.2rem; }
+            .toast span { color: #333; font-weight: 500; }
+            
+            /* Reviews Section Styles */
+            .reviews-section {
+                margin: 60px 0;
+            }
+            
+            .reviews-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 25px;
+                margin: 40px 0;
+            }
+            
+            .review-card {
+                background: white;
+                padding: 25px;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+                transition: all 0.3s ease;
+                border-left: 4px solid #e74c3c;
+            }
+            
+            .review-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            }
+            
+            .review-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 15px;
+            }
+            
+            .reviewer-info {
+                display: flex;
+                gap: 12px;
+                align-items: center;
+            }
+            
+            .reviewer-avatar {
+                width: 45px;
+                height: 45px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 1.1em;
+            }
+            
+            .reviewer-name {
+                color: #2c3e50;
+                font-size: 1.05em;
+                margin: 0;
+                font-weight: 600;
+            }
+            
+            .review-date {
+                color: #999;
+                font-size: 0.9em;
+                display: block;
+                margin-top: 3px;
+            }
+            
+            .review-rating {
+                text-align: right;
+            }
+            
+            .stars {
+                color: #e74c3c;
+                font-size: 1.1em;
+                display: block;
+                letter-spacing: 2px;
+            }
+            
+            .rating-number {
+                color: #e74c3c;
+                font-weight: bold;
+                font-size: 1.2em;
+                display: block;
+                margin-top: 3px;
+            }
+            
+            .review-title {
+                color: #2c3e50;
+                font-size: 1.1em;
+                font-weight: 600;
+                margin: 0 0 10px 0;
+            }
+            
+            .review-text {
+                color: #555;
+                line-height: 1.7;
+                font-size: 0.95em;
+                margin: 0 0 15px 0;
+            }
+            
+            .review-footer {
+                display: flex;
+                gap: 10px;
+                padding-top: 12px;
+                border-top: 1px solid #eee;
+            }
+            .helpful-btn {
+                background: rgb(255, 255, 255);
+                color: #d31717;
+                padding: 8px 12px;
+                font-size: 0.9em;
+                transition: all 0.2s ease;
+                font-weight: 500px;
+                display: inline-block;
+                user-select: none;
+                -webkit-user-select: none;  
+                -moz-user-select: none;
+                -ms-user-select: none;
+            }
+            
+            .helpful-emoji {
+                cursor: pointer;
+                display: inline-block;
+                user-select: none;
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                border: none;
+                background: transparent; /* Changed to transparent */
+                padding: 0;
+                margin: 0;
+                font-size: inherit;
+                font-family: inherit;
+                line-height: inherit;
+                outline: none;
+            }
+            
+            .helpful-btn:hover .helpful-emoji {
+                transform: scale(1.2);
+            }
+            
+            .helpful-btn:hover {
+                background: #e74c3c;
+                color: white;
+                box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+                border: 1px solid #c0392b;
+            }
+            
+            .rating-summary {
+                margin-top: 50px;
+            }
+            
+            @media (max-width: 768px) {
+                .reviews-grid {
+                    grid-template-columns: 1fr;
+                }
+                
+                .review-header {
+                    flex-direction: column;
+                    gap: 10px;
+                }
+                
+                .review-rating {
+                    text-align: left;
+                }
+            }
+            
+            /* Star Rating Input */
+            #ratingStars .star {
+                transition: color 0.2s ease;
+            }
+            
+            #ratingStars .star:hover {
+                transform: scale(1.1);
+            }
+        }
+    </style>
+
+    <script>
+    // Notification System
+    const NotificationSystem = {
+        notifications: [],
+        isInitialized: false,
+  
+        init() {
+            if (this.isInitialized) return;
+            this.isInitialized = true;
+            this.loadNotifications();
+            this.attachEventListeners();
+            this.updateBadge();
+            this.syncAcrossTabs();
+        },
+  
+        loadNotifications() {
+            const stored = localStorage.getItem('notifications');
+            this.notifications = stored ? JSON.parse(stored) : [];
+        },
+  
+        saveNotifications() {
+            localStorage.setItem('notifications', JSON.stringify(this.notifications));
+            // Trigger storage event for other tabs
+            window.dispatchEvent(new CustomEvent('notificationsUpdated', { detail: this.notifications }));
+        },
+        
+        syncAcrossTabs() {
+            // Listen for storage changes from other tabs
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'notifications') {
+                    this.loadNotifications();
+                    this.updateBadge();
+                    this.renderNotifications();
+                }
+            });
+        },
+  
+        addNotification(type, message) {
+            // Prevent duplicate notifications with same message within 2 seconds
+            const now = Date.now();
+            const recentDuplicate = this.notifications.find(n => 
+                n.type === type && 
+                n.message === message && 
+                (now - n.timestamp) < 2000
+            );
+            
+            if (recentDuplicate) {
+                console.log('Duplicate notification prevented');
+                return;
+            }
+            
+            const notification = {
+                id: Date.now() + Math.random(),
+                type: type,
+                message: message,
+                timestamp: Date.now(),
+                read: false
+            };
+    
+            this.notifications.unshift(notification);
+    
+            this.saveNotifications();
+            this.updateBadge();
+            this.renderNotifications();
+        },
+  
+        updateBadge() {
+            const badge = document.getElementById('notificationBadge');
+            const unreadCount = this.notifications.filter(n => !n.read).length;
+    
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount > 99 ? '99+' : unreadCount;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        },
+  
+        renderNotifications() {
+            const listContainer = document.getElementById('notificationList');
+    
+            if (this.notifications.length === 0) {
+                listContainer.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No notifications</p>';
+                return;
+            }
+    
+            listContainer.innerHTML = this.notifications.map(notif => {
+                const timeAgo = this.getTimeAgo(notif.timestamp);
+                const iconClass = notif.type === 'login' ? 'login' : 'order';
+                const icon = notif.type === 'login' ? '👤' : '🛒';
+      
+                return `
+                    <div class="notification-item ${notif.read ? '' : 'unread'}" onclick="NotificationSystem.markAsRead(${notif.id})">
+                        <span class="notification-icon ${iconClass}">${icon}</span>
+                        <div style="display: inline-block; vertical-align: top; width: calc(100% - 50px);">
+                            <p class="notification-text">${notif.message}</p>
+                            <p class="notification-time">${timeAgo}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        },
+  
+        markAsRead(id) {
+            const notif = this.notifications.find(n => n.id === id);
+            if (notif) {
+                notif.read = true;
+                this.saveNotifications();
+                this.updateBadge();
+                this.renderNotifications();
+            }
+        },
+  
+        clearAll() {
+            if (confirm('Clear all notifications?')) {
+                this.notifications = [];
+                this.saveNotifications();
+                this.updateBadge();
+                this.renderNotifications();
+            }
+        },
+  
+        getTimeAgo(timestamp) {
+            const seconds = Math.floor((Date.now() - timestamp) / 1000);
+    
+            if (seconds < 60) return 'Just now';
+            if (seconds < 3600) return `${Math.floor(seconds / 60)} minutes ago`;
+            if (seconds < 86400) return `${Math.floor(seconds / 3600)} hours ago`;
+            return `${Math.floor(seconds / 86400)} days ago`;
+        },
+  
+        attachEventListeners() {
+            const bell = document.getElementById('notificationBell');
+            const panel = document.getElementById('notificationPanel');
+            const clearBtn = document.getElementById('clearNotifications');
+    
+            if (bell) {
+                bell.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+                    this.renderNotifications();
+                });
+            }
+    
+            if (clearBtn) {
+                clearBtn.addEventListener('click', () => this.clearAll());
+            }
+    
+            document.addEventListener('click', (e) => {
+                if (panel && !panel.contains(e.target) && !bell.contains(e.target)) {
+                    panel.style.display = 'none';
+                }
+            });
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        NotificationSystem.init();
+        // Force read fresh data from localStorage and update UI
+        setTimeout(() => {
+            console.log('[Location] Updating UI after DOM loaded');
+            updateAuthUI();
+        }, 100);
+    });
+
+    // Listen for notification changes from other tabs
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'notifications') {
+            NotificationSystem.loadNotifications();
+            NotificationSystem.updateBadge();
+            if (typeof NotificationSystem.renderNotifications === 'function') {
+                NotificationSystem.renderNotifications();
+            }
+        }
+        // Update user greeting when profile changes in other tabs
+        if (e.key === 'user' || e.key === null) {
+            updateAuthUI();
+        }
+    });
+
+    // Listen for profile updates from profile.html in same tab
+    window.addEventListener('userProfileUpdated', (e) => {
+        if (typeof updateAuthUI === 'function') {
+            updateAuthUI();
+        }
+    });
+
+    function notifyLogin(userName) {
+        NotificationSystem.addNotification('login', `Welcome back, ${userName}! You've successfully logged in.`);
+    }
+
+    function notifyOrder(orderTotal, itemCount) {
+        NotificationSystem.addNotification('order', `Order confirmed! ${itemCount} item(s) for ₱${orderTotal.toFixed(2)}`);
+    }
+
+    window.NotificationSystem = NotificationSystem;
+    window.notifyLogin = notifyLogin;
+    window.notifyOrder = notifyOrder;
+    </script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #f0f2f5; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 10000;">
+        <svg class="logo" viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg" style="width: 200px; height: auto; margin-bottom: 20px;">
+            <g transform="translate(15, 15)">
+                <path d="M 8 5 L 8 45 Q 8 50 13 50 Q 18 50 18 45 L 18 25 L 18 5" fill="none" stroke="#FF5757" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="8" y1="5" x2="8" y2="15" stroke="#FF5757" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="13" y1="5" x2="13" y2="20" stroke="#FF5757" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="18" y1="5" x2="18" y2="15" stroke="#FF5757" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(35, 15)">
+                <ellipse cx="8" cy="10" rx="6" ry="8" fill="#FF5757"/>
+                <path d="M 8 18 L 8 50" stroke="#FF5757" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <text x="70" y="45" font-family="Poppins, Arial, sans-serif" font-size="28" font-weight="700" fill="#FF5757">Foodie's</text>
+            <text x="185" y="45" font-family="Poppins, Arial, sans-serif" font-size="28" font-weight="400" fill="#333333">Delight</text>
+        </svg>
+        <p id="loading-text" style="font-size:1.1rem;color:#666;opacity:0;transition:opacity 0.5s;margin-top:20px;">Your one-stop destination for delicious food and drinks</p>
+    </div>
+
+    <!-- Header/Navigation -->
+    <header>
+        <nav>
+            <svg class="logo" viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(15, 15)">
+                    <path d="M 8 5 L 8 45 Q 8 50 13 50 Q 18 50 18 45 L 18 25 L 18 5" fill="none" stroke="#FF5757" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="8" y1="5" x2="8" y2="15" stroke="#FF5757" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="13" y1="5" x2="13" y2="20" stroke="#FF5757" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="18" y1="5" x2="18" y2="15" stroke="#FF5757" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(35, 15)">
+                    <ellipse cx="8" cy="10" rx="6" ry="8" fill="#FF5757"/>
+                    <path d="M 8 18 L 8 50" stroke="#FF5757" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+                <text x="70" y="45" font-family="Poppins, Arial, sans-serif" font-size="28" font-weight="700" fill="#FF5757">Foodie's</text>
+                <text x="185" y="45" font-family="Poppins, Arial, sans-serif" font-size="28" font-weight="400" fill="#333333">Delight</text>
+                <circle cx="175" cy="42" r="2.5" fill="#FF5757" opacity="0.6"/>
+            </svg>
+            <ul>
+                <li><a href="index.html">Menu</a></li>
+                <li><a href="profile.html">Your Info</a></li>
+                <li><a href="orders.html">Order History</a></li>
+                <li><a href="location.html" class="active">Our Location</a></li>
+            </ul>
+            <div id="authContainer" class="auth-buttons">
+                <button class="auth-btn" onclick="showLoginModal()"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <button class="auth-btn" onclick="showRegisterModal()"><i class="fas fa-user-plus"></i> Register</button>
+            </div>
+            <div id="userContainer" class="user-menu" style="display: none;">
+                <i class="fas fa-user" style="color: #666; font-size: 1rem; margin-right: 8px;"></i>
+                <span class="user-info" id="userGreeting"></span>
+                <button class="logout-btn" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+            <!-- Bell Icon HTML -->
+            <div id="notificationBell" style="position: relative; cursor: pointer; margin-left: 20px;">
+                <i class="fas fa-bell" style="font-size: 1.5rem; color: #333;"></i>
+                <span id="notificationBadge" style="display: none; position: absolute; top: -8px; right: -8px; background: #ff4444; color: white; border-radius: 50%; min-width: 20px; min-height: 20px; padding: 0 4px; font-size: 0.75rem; font-weight: bold; display: flex; align-items: center; justify-content: center;">0</span>
+            </div>
+            <!-- Notification Dropdown Panel -->
+            <div id="notificationPanel" style="display: none; position: absolute; top: 60px; right: 20px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); width: 350px; max-height: 400px; overflow-y: auto; z-index: 1000;">
+                <div style="padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="margin: 0; font-size: 1.1rem; color: #333;">Notifications</h3>
+                    <button id="clearNotifications" style="background: none; border: none; color: #ff4444; cursor: pointer; font-size: 0.85rem; font-weight: 600;">Clear All</button>
+                </div>
+                <div id="notificationList" style="padding: 10px;">
+                    <p style="text-align: center; color: #999; padding: 20px;">No notifications</p>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+                <div class="form-group"><label>Email</label><input type="email" id="loginEmail" required></div>
+                <div class="form-group"><label>Password</label><input type="password" id="loginPassword" required></div>
+                <div id="loginError" class="form-error"></div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            <div class="toggle-form">
+              Don't have an account? <a onclick="switchToRegister()">Register here</a>
+              <br>
+              <a onclick="switchToForgotPassword()" style="color: #ff7777; margin-top: 10px; display: inline-block;">Forgot Password?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeForgotPasswordModal()">&times;</span>
+            <h2>Forgot Password</h2>
+            <div id="forgotPasswordStep1" style="display: block;">
+                <p style="color: #666; margin-bottom: 15px;">Enter your email address and we'll send you a password reset link.</p>
+                <form onsubmit="event.preventDefault(); handleForgotPasswordStep1();">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="forgotPasswordEmail" required>
+                    </div>
+                    <div id="forgotPasswordError" class="form-error"></div>
+                    <button type="submit" class="submit-btn">Send Reset Link</button>
+                </form>
+            </div>
+            <div id="forgotPasswordStep2" style="display: none;">
+                <p style="color: #666; margin-bottom: 15px;">Enter the reset code and your new password.</p>
+                <form onsubmit="event.preventDefault(); handleForgotPasswordStep2();">
+                    <div class="form-group">
+                        <label>Reset Code</label>
+                        <input type="text" id="resetCode" required>
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" id="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="confirmNewPassword" required>
+                    </div>
+                    <div id="forgotPasswordError2" class="form-error"></div>
+                    <button type="submit" class="submit-btn">Reset Password</button>
+                    <button type="button" class="submit-btn" style="background: #007AFF; margin-top: 10px;" onclick="handleResendCodeStep2()">Resend Code</button>
+                </form>
+            </div>
+            <div class="toggle-form">
+                <a onclick="switchToLogin()" style="margin-top: 10px; display: inline-block;">Back to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content" style="max-width: 600px; max-height: 90vh; overflow-y: auto;">
+            <span class="modal-close" onclick="closeRegisterModal()">&times;</span>
+            <h2>Create Your Account</h2>
+            <form id="registerForm" onsubmit="event.preventDefault(); handleRegister();">
+                <!-- Personal Information Section -->
+                <div style="border-bottom: 1px solid #e0e0e0; padding-bottom: 15px; margin-bottom: 15px;">
+                    <p style="font-weight: 600; color: #666; margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase;">Personal Information</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="form-group"><label>First Name</label><input type="text" id="registerFirstName" required></div>
+                        <div class="form-group"><label>Middle Initial</label><input type="text" id="registerMiddleInitial" placeholder="e.g., M" maxlength="1"></div>
+                    </div>
+                    <div class="form-group"><label>Surname/Last Name</label><input type="text" id="registerSurname" required></div>
+                </div>
+
+                <!-- Contact Information Section -->
+                <div style="border-bottom: 1px solid #e0e0e0; padding-bottom: 15px; margin-bottom: 15px;">
+                    <p style="font-weight: 600; color: #666; margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase;">Contact Information</p>
+                    <div class="form-group"><label>Email Address</label><input type="email" id="registerEmail" required></div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="form-group"><label>Phone Number</label><input type="tel" id="registerPhone" placeholder="(123) 456-7890"></div>
+                        <div class="form-group"><label>Date of Birth</label><input type="date" id="registerDOB"></div>
+                    </div>
+                </div>
+
+                <!-- Address Section -->
+                <div style="border-bottom: 1px solid #e0e0e0; padding-bottom: 15px; margin-bottom: 15px;">
+                    <p style="font-weight: 600; color: #666; margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase;">Address</p>
+                    <div class="form-group"><label>Street Address</label><input type="text" id="registerAddress"></div>
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
+                        <div class="form-group"><label>City</label><input type="text" id="registerCity"></div>
+                        <div class="form-group"><label>Zip Code</label><input type="text" id="registerZip"></div>
+                    </div>
+                </div>
+
+                <!-- Security Section -->
+                <div style="border-bottom: 1px solid #e0e0e0; padding-bottom: 15px; margin-bottom: 15px;">
+                    <p style="font-weight: 600; color: #666; margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase;">Security</p>
+                    <div class="form-group"><label>Password</label><input type="password" id="registerPassword" required></div>
+                    <div class="form-group"><label>Confirm Password</label><input type="password" id="registerConfirmPassword" required></div>
+                </div>
+
+                <div id="registerError" class="form-error"></div>
+                <div id="registerSuccess" class="form-success"></div>
+                <button type="submit" class="submit-btn">Create Account</button>
+            </form>
+            <div class="toggle-form">Already have an account? <a onclick="switchToLogin()">Login here</a></div>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Visit Foodie's Delight</h1>
+        <p>Your one-stop destination for delicious food and refreshing drinks</p>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="location-grid">
+            <!-- Contact Information -->
+            <div class="info-card">
+                <h2>📍 Location & Contact</h2>
+                
+                <div class="address-detail">
+                    <h3>Address</h3>
+                    <p>
+                        Dr. Gahol Drive, Garden Park Village<br>
+                        Bajada, Davao City<br>
+                        8000 Davao del Sur, Philippines<br>
+                        <em style="color: #e74c3c;">(Near Philippine College of Technology)</em>
+                    </p>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span>(082) 123-4567</span>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="contact-icon">✉️</span>
+                    <span>hello@foodiesdelight.ph</span>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="contact-icon">🌐</span>
+                    <span>www.foodiesdelight.ph</span>
+                </div>
+            </div>
+            
+            <!-- Operating Hours -->
+            <div class="info-card">
+                <h2>🕒 Operating Hours</h2>
+                
+                <div class="address-detail">
+                    <h3>Weekdays</h3>
+                    <p>Monday - Friday<br>8:00 AM - 8:00 PM</p>
+                </div>
+                
+                <div class="address-detail">
+                    <h3>Saturday</h3>
+                    <p>8:00 AM - 9:00 PM</p>
+                </div>
+                
+                <div class="address-detail">
+                    <h3>Sunday</h3>
+                    <p>9:00 AM - 6:00 PM</p>
+                </div>
+                
+                <div class="address-detail">
+                    <h3>Holidays</h3>
+                    <p style="color: #e74c3c;">Special hours may apply<br>Please call ahead</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Map Section -->
+        <div class="map-section">
+            <h2>Find Us on the Map</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!4v1765187558634!6m8!1m7!1sdicFOncr_85lwKUyTGJONw!2m2!1d7.085850585508179!2d125.6085199527964!3f160.9038391599083!4f21.813325813525637!5f0.7820865974627469" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="btn-wrapper">
+                <button onclick="showDirectionsModal()" class="directions-btn" style="border: none; cursor: pointer; background: var(--primary-color); color: white; padding: 12px 24px; border-radius: 8px; font-size: 1em; font-weight: 600;">
+                   🗺️ Get Directions
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Directions Modal -->
+    <div id="directionsModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+        <div style="background: white; width: 95%; max-width: 900px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); max-height: 90vh; overflow: auto; position: relative;">
+            <button onclick="closeDirectionsModal()" style="position: absolute; top: 15px; right: 15px; background: #ff4444; color: white; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 24px; cursor: pointer; z-index: 10;">×</button>
+            <div style="padding: 30px;">
+                <h2 style="color: #2c3e50; margin-bottom: 20px; margin-right: 40px;">📍 Foodie's Delight Location</h2>
+                <iframe src="https://www.google.com/maps/embed?pb=!4v1765187558634!6m8!1m7!1sdicFOncr_85lwKUyTGJONw!2m2!1d7.085850585508179!2d125.6085199527964!3f160.9038391599083!4f21.813325813525637!5f0.7820865974627469" width="100%" height="500" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <div style="margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                    <h3 style="color: #2c3e50; margin-bottom: 10px;">Address Details</h3>
+                    <p style="color: #555; margin: 8px 0;"><strong>📍 Location:</strong> Near Philippine College of Technology, Dr. Gahol Drive, Bajada, Davao City</p>
+                    <p style="color: #555; margin: 8px 0;"><strong>📧 Email:</strong> info@foodiesdelight.com</p>
+                    <p style="color: #555; margin: 8px 0;"><strong>📱 Phone:</strong> +63 (82) 123-4567</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Reviews and Ratings Section -->
+    <div class="container">
+        <div class="reviews-section">
+            <h2 style="text-align: center; color: #2c3e50; font-size: 2em; margin-bottom: 10px;">Customer Reviews & Ratings</h2>
+            <p style="text-align: center; color: #666; font-size: 1.05em; margin-bottom: 40px;">See what our customers are saying about Foodie's Delight</p>
+            
+            <!-- Add Review Form -->
+            <div class="add-review-card" style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); margin-bottom: 40px;">
+                <h3 style="color: #2c3e50; margin-bottom: 20px; font-size: 1.3em;">Share Your Experience</h3>
+                
+                <!-- Login Required Message -->
+                <div id="loginRequiredMessage" style="background: #fff3cd; border: 1px solid #ffc107; color: #856404; padding: 15px; border-radius: 6px; margin-bottom: 20px; text-align: center; display: none;">
+                    <p style="margin: 0 0 10px 0; font-weight: 600;">You must be logged in to submit a review</p>
+                    <button type="button" onclick="showLoginModal()" style="background: #ffc107; color: #333; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-right: 10px;">Login</button>
+                    <button type="button" onclick="showRegisterModal()" style="background: #17a2b8; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer;">Register</button>
+                </div>
+                
+                <!-- Review Form -->
+                <form id="reviewForm" onsubmit="submitReview(event)" style="display: none;">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; color: #333; font-weight: 600; margin-bottom: 10px;">Your Rating *</label>
+                        <div style="margin-bottom: 10px;">
+                            <span id="ratingDisplay" style="font-size: 1.3em; font-weight: bold; color: #e74c3c;">Select a rating</span>
+                        </div>
+                        <div id="ratingStars" style="font-size: 2.5em; cursor: pointer; letter-spacing: 8px;">
+                            <span class="star" data-rating="1" style="color: #ddd;">★</span>
+                            <span class="star" data-rating="2" style="color: #ddd;">★</span>
+                            <span class="star" data-rating="3" style="color: #ddd;">★</span>
+                            <span class="star" data-rating="4" style="color: #ddd;">★</span>
+                            <span class="star" data-rating="5" style="color: #ddd;">★</span>
+                        </div>
+                        <input type="hidden" id="selectedRating" value="0">
+                        <span id="ratingError" style="color: #e74c3c; font-size: 0.9em; display: none;">Please select a rating</span>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; color: #333; font-weight: 600; margin-bottom: 10px;">Review Title *</label>
+                        <input type="text" id="reviewTitle" placeholder="e.g., Absolutely Delicious Food!" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 1em; font-family: Arial, sans-serif;" required>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; color: #333; font-weight: 600; margin-bottom: 10px;">Your Review *</label>
+                        <textarea id="reviewText" placeholder="Share your experience..." style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 1em; min-height: 120px; font-family: Arial, sans-serif; resize: vertical;" required></textarea>
+                    </div>
+                    
+                    <div id="reviewFormError" style="color: #e74c3c; margin-bottom: 15px; display: none;"></div>
+                    <button type="submit" style="background: #e74c3c; color: white; padding: 12px 30px; border: none; border-radius: 6px; font-size: 1.05em; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">Submit Review</button>
+                </form>
+            </div>
+            
+            <!-- Overall Rating Summary -->
+            <div class="rating-summary" style="background: #ffffff; padding: 50px; border-radius: 16px; text-align: center; margin-bottom: 40px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); border: 1px solid #f0f0f0;">
+                <h3 style="color: #2c3e50; font-size: 1.5em; margin-bottom: 30px; font-weight: 600; letter-spacing: 0.3px;">Overall Rating</h3>
+                
+                <div style="display: flex; align-items: center; justify-content: center; gap: 30px; margin-bottom: 35px;">
+                    <div id="overallRatingDisplay" style="font-size: 5em; color: #FFB300; font-weight: bold;">--</div>
+                    <div style="text-align: left; border-left: 2px solid #f0f0f0; padding-left: 30px;">
+                        <div style="color: #999; font-size: 0.95em; letter-spacing: 0.5px; margin-bottom: 8px;">BASED ON</div>
+                        <p id="reviewCountDisplay" style="color: #2c3e50; font-size: 1.8em; margin: 0; font-weight: 600;">0 reviews</p>
+                    </div>
+                </div>
+                
+                <div id="ratingBreakdown" style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="reviews-grid" id="reviewsContainer">
+                <!-- Reviews will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2025 Foodie's Delight. All rights reserved.</p>
+    </footer>
+
+    <script src="js/notifications.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Loading screen handler
+        window.addEventListener('load', function() {
+            const loadingText = document.getElementById('loading-text');
+            const loadingScreen = document.getElementById('loading-screen');
+            const isVisited = sessionStorage.getItem('siteVisited') === '1';
+            const delay = isVisited ? 500 : 2000;
+            if (loadingText) setTimeout(() => loadingText.style.opacity = '1', 100);
+            setTimeout(() => {
+                if (loadingScreen) {
+                    loadingScreen.style.transition = 'opacity 0.5s';
+                    loadingScreen.style.opacity = '0';
+                    setTimeout(() => loadingScreen.remove(), 500);
+                }
+                try { sessionStorage.setItem('siteVisited', '1'); } catch(e){}
+            }, delay);
+        });
+
+        // Directions Modal Functions
+        function showDirectionsModal() {
+            const modal = document.getElementById('directionsModal');
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDirectionsModal() {
+            const modal = document.getElementById('directionsModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside of it
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('directionsModal');
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeDirectionsModal();
+                }
+            });
+        });
+
+        // Reviews System
+        class ReviewsSystem {
+            constructor() {
+                this.reviews = [];
+                this.isUserLoggedIn = this.checkLoginStatus();
+                this.loadReviewsFromDB();
+                this.initializeRatingStars();
+                this.updateRatingSummary();
+                this.updateLoginUI();
+            }
+
+            checkLoginStatus() {
+                const token = localStorage.getItem('token');
+                const user = localStorage.getItem('user');
+                // Also check if user container is visible (fallback check)
+                const userContainer = document.getElementById('userContainer');
+                const isVisible = userContainer && userContainer.style.display === 'flex';
+                
+                const isLoggedIn = !!(token && user) || isVisible;
+                return isLoggedIn;
+            }
+
+            updateLoginUI() {
+                const loginMessage = document.getElementById('loginRequiredMessage');
+                const reviewForm = document.getElementById('reviewForm');
+                
+                if (this.isUserLoggedIn) {
+                    if (loginMessage) loginMessage.style.display = 'none';
+                    if (reviewForm) reviewForm.style.display = 'block';
+                } else {
+                    if (loginMessage) loginMessage.style.display = 'block';
+                    if (reviewForm) reviewForm.style.display = 'none';
+                }
+            }
+
+            async loadReviewsFromDB() {
+                try {
+                    const response = await fetch('http://localhost:5000/api/reviews');
+                    const data = await response.json();
+
+                    if (data.success) {
+                        this.reviews = data.data;
+                    } else {
+                        console.error('Error loading reviews:', data.message);
+                        this.reviews = [];
+                    }
+
+                    this.renderReviews();
+                    this.updateRatingSummary();
+                } catch (error) {
+                    console.error('Error fetching reviews from database:', error);
+                    this.reviews = [];
+                    this.renderReviews();
+                }
+            }
+
+            initializeRatingStars() {
+                const stars = document.querySelectorAll('.star');
+                const ratingDisplay = document.getElementById('ratingDisplay');
+                
+                stars.forEach(star => {
+                    star.addEventListener('click', (e) => {
+                        const rating = e.target.dataset.rating;
+                        document.getElementById('selectedRating').value = rating;
+                        this.highlightStars(rating);
+                    });
+                    
+                    star.addEventListener('mouseover', (e) => {
+                        const rating = e.target.dataset.rating;
+                        this.highlightStars(rating);
+                    });
+                });
+
+                document.getElementById('ratingStars').addEventListener('mouseleave', () => {
+                    const selectedRating = document.getElementById('selectedRating').value;
+                    if (selectedRating) {
+                        this.highlightStars(selectedRating);
+                    } else {
+                        stars.forEach(star => star.style.color = '#ddd');
+                        if (ratingDisplay) ratingDisplay.textContent = 'Select a rating';
+                    }
+                });
+            }
+
+            highlightStars(rating) {
+                const stars = document.querySelectorAll('.star');
+                const ratingDisplay = document.getElementById('ratingDisplay');
+                stars.forEach(star => {
+                    star.style.color = star.dataset.rating <= rating ? '#e74c3c' : '#ddd';
+                });
+                if (ratingDisplay) {
+                    ratingDisplay.textContent = `${rating} out of 5 stars`;
+                }
+            }
+
+            async submitReview(event) {
+                event.preventDefault();
+                
+                // Prevent duplicate submissions
+                const submitBtn = document.querySelector('#reviewForm button[type="submit"]');
+                if (submitBtn.disabled) return;
+                submitBtn.disabled = true;
+
+                // Check login status
+                if (!this.isUserLoggedIn) {
+                    alert('Please login to submit a review');
+                    showLoginModal();
+                    submitBtn.disabled = false;
+                    return;
+                }
+
+                const rating = document.getElementById('selectedRating').value;
+                const title = document.getElementById('reviewTitle').value;
+                const text = document.getElementById('reviewText').value;
+
+                if (!rating) {
+                    document.getElementById('ratingError').style.display = 'block';
+                    submitBtn.disabled = false;
+                    return;
+                }
+                document.getElementById('ratingError').style.display = 'none';
+
+                try {
+                    const token = localStorage.getItem('token');
+                    const user = localStorage.getItem('user');
+                    
+                    console.log('=== REVIEW SUBMISSION DEBUG ===');
+                    console.log('Token exists:', !!token);
+                    console.log('Token value:', token ? token.substring(0, 20) + '...' : 'NO TOKEN');
+                    console.log('User exists:', !!user);
+                    console.log('Rating:', rating);
+                    console.log('Title:', title);
+                    console.log('Text:', text);
+                    
+                    if (!token) {
+                        alert('Session expired. Please login again.');
+                        showLoginModal();
+                        submitBtn.disabled = false;
+                        return;
+                    }
+
+                    const payload = {
+                        rating: parseFloat(rating),
+                        title: title,
+                        text: text
+                    };
+                    
+                    console.log('Payload:', payload);
+                    console.log('Auth Header:', `Bearer ${token.substring(0, 20)}...`);
+
+                    const response = await fetch('http://localhost:5000/api/reviews', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    console.log('Response status:', response.status);
+                    const data = await response.json();
+                    console.log('Response data:', data);
+
+                    if (data.success) {
+                        // Reset form
+                        document.getElementById('reviewForm').reset();
+                        document.getElementById('selectedRating').value = 0;
+                        document.querySelectorAll('.star').forEach(star => star.style.color = '#ddd');
+                        const ratingDisplay = document.getElementById('ratingDisplay');
+                        if (ratingDisplay) ratingDisplay.textContent = 'Select a rating';
+
+                        // Reload reviews
+                        await this.loadReviewsFromDB();
+                        alert('Thank you for your review!');
+                    } else {
+                        console.error('Review submission failed:', data);
+                        alert('Error: ' + (data.message || data.error || 'Unknown error'));
+                    }
+                } catch (error) {
+                    console.error('Exception during review submission:', error);
+                    alert('Error: ' + error.message);
+                } finally {
+                    submitBtn.disabled = false;
+                }
+            }
+
+            generateAvatar(name) {
+                const gradients = [
+                    'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                    'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                    'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                    'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+                    'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+                    'linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%)'
+                ];
+                const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+                const gradient = gradients[Math.floor(Math.random() * gradients.length)];
+                return { initials, gradient };
+            }
+
+            renderReviews() {
+                const container = document.getElementById('reviewsContainer');
+                
+                if (this.reviews.length === 0) {
+                    container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999; padding: 40px; font-size: 1.1em;">No reviews yet. Be the first to share your experience!</p>';
+                    return;
+                }
+
+                container.innerHTML = this.reviews.map(review => {
+                    const avatar = this.generateAvatar(review.userName);
+                    const date = this.getTimeAgo(new Date(review.createdAt));
+                    const stars = this.renderStars(review.rating);
+                    
+                    return `
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar" style="background: ${avatar.gradient};">${avatar.initials}</div>
+                                    <div>
+                                        <h3 class="reviewer-name">${review.userName}</h3>
+                                        <span class="review-date">${date}</span>
+                                    </div>
+                                </div>
+                                <div class="review-rating">
+                                    <span class="stars">${stars}</span>
+                                    <span class="rating-number">${review.rating.toFixed(1)}</span>
+                                </div>
+                            </div>
+                            <p class="review-title">${review.title}</p>
+                            <p class="review-text">${review.text}</p>
+                            <div class="review-footer">
+                                <span class="helpful-btn"><button class="helpful-emoji" onclick="reviewsSystem.markHelpful('${review._id}')">👍</button> Helpful (${review.helpful})</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            renderStars(rating) {
+                const fullStars = Math.floor(rating);
+                const hasHalf = rating % 1 !== 0;
+                let stars = '★'.repeat(fullStars);
+                if (hasHalf) stars += '☆';
+                stars += '☆'.repeat(5 - Math.ceil(rating));
+                return stars;
+            }
+
+            getTimeAgo(date) {
+                const now = new Date();
+                const diffMs = now - date;
+                const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+                const diffMinutes = Math.floor(diffMs / (1000 * 60));
+
+                if (diffMinutes < 60) return `${diffMinutes} minute${diffMinutes !== 1 ? 's' : ''} ago`;
+                if (diffHours < 24) return `${diffHours} hour${diffHours !== 1 ? 's' : ''} ago`;
+                if (diffDays < 7) return `${diffDays} day${diffDays !== 1 ? 's' : ''} ago`;
+                if (diffDays < 30) return `${Math.floor(diffDays / 7)} week${Math.floor(diffDays / 7) !== 1 ? 's' : ''} ago`;
+                return `${Math.floor(diffDays / 30)} month${Math.floor(diffDays / 30) !== 1 ? 's' : ''} ago`;
+            }
+
+            updateRatingSummary() {
+                if (this.reviews.length === 0) {
+                    document.getElementById('overallRatingDisplay').textContent = '--';
+                    document.getElementById('reviewCountDisplay').textContent = 'No reviews yet';
+                    document.getElementById('ratingBreakdown').innerHTML = '';
+                    return;
+                }
+
+                const avgRating = (this.reviews.reduce((sum, r) => sum + r.rating, 0) / this.reviews.length).toFixed(1);
+                document.getElementById('overallRatingDisplay').textContent = `${avgRating} ★`;
+                document.getElementById('reviewCountDisplay').textContent = `Based on ${this.reviews.length} customer review${this.reviews.length !== 1 ? 's' : ''}`;
+
+                const ratingCounts = {
+                    5: 0,
+                    4: 0,
+                    3: 0,
+                    2: 0,
+                    1: 0
+                };
+
+                this.reviews.forEach(review => {
+                    const rating = Math.round(review.rating);
+                    if (ratingCounts[rating] !== undefined) {
+                        ratingCounts[rating]++;
+                    }
+                });
+
+                const breakdown = `
+                    <div style="background: white; padding: 15px 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="color: #e74c3c; font-size: 1.5em; font-weight: bold;">★★★★★</div>
+                        <div style="color: #666; font-size: 0.9em; margin-top: 5px;">${ratingCounts[5]} Review${ratingCounts[5] !== 1 ? 's' : ''}</div>
+                    </div>
+                    <div style="background: white; padding: 15px 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="color: #e74c3c; font-size: 1.5em; font-weight: bold;">★★★★☆</div>
+                        <div style="color: #666; font-size: 0.9em; margin-top: 5px;">${ratingCounts[4]} Review${ratingCounts[4] !== 1 ? 's' : ''}</div>
+                    </div>
+                    <div style="background: white; padding: 15px 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="color: #e74c3c; font-size: 1.5em; font-weight: bold;">★★★☆☆</div>
+                        <div style="color: #666; font-size: 0.9em; margin-top: 5px;">${ratingCounts[3]} Review${ratingCounts[3] !== 1 ? 's' : ''}</div>
+                    </div>
+                `;
+                document.getElementById('ratingBreakdown').innerHTML = breakdown;
+            }
+
+            async markHelpful(reviewId) {
+                try {
+                    const response = await fetch(`http://localhost:5000/api/reviews/${reviewId}/helpful`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    const data = await response.json();
+                    if (data.success) {
+                        await this.loadReviewsFromDB();
+                    }
+                } catch (error) {
+                    console.error('Error marking review helpful:', error);
+                }
+            }
+        }
+
+        // Initialize reviews system
+        let reviewsSystem;
+        
+        function refreshReviewsUI() {
+            if (reviewsSystem) {
+                reviewsSystem.isUserLoggedIn = reviewsSystem.checkLoginStatus();
+                reviewsSystem.updateLoginUI();
+                console.log('Reviews UI refreshed. Logged in:', reviewsSystem.isUserLoggedIn);
+            }
+        }
+        
+        // Listen for storage changes (logout from other tabs)
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'token' || e.key === 'user') {
+                refreshReviewsUI();
+            }
+        });
+        
+        window.addEventListener('load', function() {
+            reviewsSystem = new ReviewsSystem();
+            
+            // Update UI based on login status
+            reviewsSystem.updateLoginUI();
+            
+            // Set up periodic check for login status changes (for same-tab logout)
+            setInterval(function() {
+                const currentStatus = reviewsSystem.checkLoginStatus();
+                if (currentStatus !== reviewsSystem.isUserLoggedIn) {
+                    refreshReviewsUI();
+                }
+            }, 500);
+            
+            // Attach form submission
+            const form = document.getElementById('reviewForm');
+            if (form) {
+                form.addEventListener('submit', (e) => reviewsSystem.submitReview(e));
+            }
+        });
+
+        function submitReview(event) {
+            if (reviewsSystem) {
+                reviewsSystem.submitReview(event);
+            }
+        }
+    </script>
+</body>
+</html>

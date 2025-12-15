@@ -1,0 +1,29 @@
+{
+  "name": "foodie-delight-backend",
+  "version": "1.0.0",
+  "description": "Food Ordering Backend with MongoDB",
+  "main": "docs/server.js",
+  "scripts": {
+    "start": "node docs/server.js",
+    "dev": "nodemon docs/server.js"
+  },
+  "keywords": [
+    "food-ordering",
+    "mongodb",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.0.3",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "express-validator": "^7.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20"
+  }
+}
