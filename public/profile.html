@@ -9,6 +9,19 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+      .snowflake {
+        position: fixed;
+        top: -20px;
+        z-index: 9999;
+        user-select: none;
+        pointer-events: none;
+        font-size: 20px;
+        color: white;
+        text-shadow: 0 0 10px rgba(200, 220, 255, 0.8);
+        opacity: 0.9;
+      }
+    </style>
+    <style>
         .auth-buttons {
             display: flex;
             gap: 10px;
@@ -1703,6 +1716,53 @@
             }
             displayUserInfo();
         });
+    </script>
+    <script>
+      function createSnowflake() {
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+        snowflake.textContent = '❄';
+        
+        const xPos = Math.random() * window.innerWidth;
+        const duration = 10 + Math.random() * 8;
+        const offset = (Math.random() - 0.5) * 200;
+        
+        snowflake.style.left = xPos + 'px';
+        snowflake.style.setProperty('--snowfall-offset', offset + 'px');
+        
+        document.body.appendChild(snowflake);
+        
+        let top = -20;
+        const speed = window.innerHeight / (duration * 1000 / 50);
+        
+        const interval = setInterval(() => {
+          top += speed;
+          snowflake.style.top = top + 'px';
+          snowflake.style.left = (xPos + Math.sin(top / 100) * 50) + 'px';
+          snowflake.style.opacity = 0.9 - (top / window.innerHeight) * 0.5;
+          
+          if (top > window.innerHeight + 20) {
+            clearInterval(interval);
+            snowflake.remove();
+          }
+        }, 50);
+      }
+      
+      function startSnowfall() {
+        // Create initial batch
+        for (let i = 0; i < 30; i++) {
+          setTimeout(() => createSnowflake(), Math.random() * 2000);
+        }
+        
+        // Continuously create snowflakes
+        setInterval(() => createSnowflake(), 300);
+      }
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startSnowfall);
+      } else {
+        startSnowfall();
+      }
     </script>
 </body>
 
